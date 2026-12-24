@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>جرّب Liquid Notch</title>
+<meta name="description" content="نوتش من زجاج سائل حول كاميرا هاتفك. ثلاث خطوات لتجرّبه قبل الجميع.">
+<meta name="theme-color" content="#201433">
+<meta property="og:title" content="جرّب Liquid Notch قبل الجميع">
+<meta property="og:description" content="نوتش من زجاج سائل حول كاميرا هاتفك. ثلاث خطوات فقط.">
+<meta property="og:image" content="https://ynriiii.github.io/liquid-notch-site/join-card.jpg">
+<meta property="og:url" content="https://ynriiii.github.io/liquid-notch-site/join.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<style>
+@font-face { font-family: Readex; font-weight: 300; src: url(readex-300.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Readex; font-weight: 400; src: url(readex-400.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Readex; font-weight: 600; src: url(readex-600.woff2) format("woff2"); font-display: swap; }
+:root { --sea: #070b12; --panel: #10161f; --line: #222b37; --ink: #f7f9fb; --soft: #b4bec9; --coral: #f7976d; --dark: #1b0e08; --ok: #6fe3a1; }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--sea); color: var(--ink); font: 400 17px/1.75 Readex, system-ui, "Noto Sans Arabic", sans-serif; -webkit-text-size-adjust: 100%; }
+[hidden] { display: none !important; }
+a { color: var(--coral); }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; border-radius: 10px; }
+
+.top { position: relative; }
+.top img { display: block; width: 100%; height: auto; aspect-ratio: 1080 / 1390; object-fit: cover; object-position: top; }
+.top::after { content: ""; position: absolute; inset: auto 0 0; height: 45%; background: linear-gradient(#070b1200, var(--sea)); }
+.say { position: absolute; z-index: 1; inset: auto 0 0; padding: 0 24px 8px; text-align: center; }
+h1 { font-weight: 300; font-size: clamp(30px, 9.8vw, 44px); line-height: 1.25; }
+h1 span, .keep { white-space: nowrap; }
+.say p { color: #dfe6ec; margin-top: 10px; text-wrap: balance; }
+
+main { max-width: 560px; margin: 0 auto; padding: 26px 20px 64px; }
+.first { color: var(--soft); text-align: center; text-wrap: balance; margin-bottom: 26px; }
+.first b { color: var(--ink); font-weight: 600; }
+
+ol { list-style: none; padding: 0; background: var(--panel); border-radius: 28px; }
+ol li { padding: 24px 22px 26px; position: relative; }
+ol li + li { border-top: 1px solid var(--line); }
+.head { display: flex; align-items: center; gap: 14px; }
+.n { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 600; font-size: 16px; line-height: 1; border: 1.5px solid #465262; color: var(--soft); }
+h2 { font-weight: 600; font-size: 20px; line-height: 1.4; }
+li p { color: var(--soft); margin: 8px 0 16px; }
+li p b { color: var(--ink); font-weight: 600; }
+.go { display: block; text-align: center; text-decoration: none; font-weight: 600; font-size: 17px; line-height: 1.4; padding: 15px 20px; border-radius: 999px; color: var(--ink); background: #1c2530; }
+li.now .n { border-color: var(--coral); color: var(--coral); }
+li.now .go { background: var(--coral); color: var(--dark); }
+li.done .n { border-color: var(--ok); background: var(--ok); color: #06240f; }
+
+.ask { margin: 34px 4px 0; }
+.ask h2 { margin-bottom: 8px; }
+.ask p { color: var(--soft); }
+details { border-top: 1px solid var(--line); }
+details:last-of-type { border-bottom: 1px solid var(--line); }
+summary { cursor: pointer; padding: 16px 0; list-style: none; display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; flex: none; width: 9px; height: 9px; margin-inline-end: 4px; border: solid var(--soft); border-width: 0 1.8px 1.8px 0; transform: translateY(-3px) rotate(45deg); transition: transform .2s; }
+details[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+details p { color: var(--soft); padding-bottom: 18px; overflow-wrap: anywhere; }
+footer { margin: 40px 4px 0; color: var(--soft); font-size: 15px; display: flex; flex-wrap: wrap; gap: 6px 20px; }
+footer a, .lang { color: var(--soft); }
+.lang { position: absolute; z-index: 2; top: calc(14px + env(safe-area-inset-top)); inset-inline-end: 14px; font: 400 14px/1 Readex, sans-serif; color: #fff; background: #0006; border: 0; border-radius: 999px; padding: 10px 14px; cursor: pointer; }
+
+/* the notch comes along once the picture is gone, and counts the steps */
+.notch { position: fixed; z-index: 5; top: 10px; left: 50%; display: flex; gap: 8px; align-items: center; direction: ltr; background: #000; border-radius: 999px; padding: 11px 16px; box-shadow: 0 6px 24px #000a, 0 0 0 1px #ffffff14; transform: translate(-50%, -64px) scale(.7); transition: transform .5s cubic-bezier(.3, 1.4, .5, 1); }
+.notch.in { transform: translate(-50%, 0); }
+.notch i { width: 9px; height: 9px; border-radius: 9px; background: #3a4350; transition: width .4s cubic-bezier(.3, 1.4, .5, 1), background .3s; }
+.notch i.now { width: 26px; background: var(--coral); }
+.notch i.done { background: var(--ok); }
+
+@media (min-width: 900px) {
+  body { display: grid; grid-template-columns: minmax(380px, 40vw) 1fr; }
+  .top { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+  .top img { height: 100%; aspect-ratio: auto; }
+  .say { bottom: 6vh; }
+  h1 { font-size: 44px; }
+  main { padding: 72px 32px; width: 100%; }
+  .notch { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="top">
+  <button class="lang" type="button" id="swap" lang="en">English</button>
+  <img id="art" src="join-ar.jpg" width="1080" height="1560" alt="">
+  <div class="say">
+    <div data-l="ar"><h1>جرّب <span>Liquid Notch</span><br>قبل الجميع</h1><p>نوتش من زجاج سائل حول كاميرا هاتفك.</p></div>
+    <div data-l="en" hidden><h1>Try <span>Liquid Notch</span><br>before everyone</h1><p>A liquid glass island around your camera.</p></div>
+  </div>
+</div>
+
+<main data-l="ar">
+  <p class="first">افتح هذه الصفحة <b>من هاتفك الأندرويد</b>، واستعمل في الخطوات الثلاث <b>حساب Google نفسه</b> الموجود في متجر Play.</p>
+  <ol>
+    <li><div class="head"><span class="n">1</span><h2>ادخل مجموعة المجرّبين</h2></div><p>سجّل دخولك واضغط <b dir="ltr">Join group</b>. اسمها FoldRoom Testers، وهي نفسها لكل تطبيقاتي.</p><a class="go" target="_blank" rel="noopener" href="https://groups.google.com/g/foldroom-testers">افتح المجموعة</a></li>
+    <li><div class="head"><span class="n">2</span><h2>فعّل التجربة</h2></div><p>اضغط <b dir="ltr">Become a tester</b>، ثم ارجع إلى هنا.</p><a class="go" target="_blank" rel="noopener" href="https://play.google.com/apps/testing/com.yassinstudio.notch">افتح صفحة التجربة</a></li>
+    <li><div class="head"><span class="n">3</span><h2>نزّل التطبيق</h2></div><p>ثبّته من متجر Play وافتحه. الدليل داخله يشغّله معك خطوة خطوة.</p><a class="go" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.yassinstudio.notch">افتح متجر Play</a></li>
+  </ol>
+  <section class="ask"><h2>أهم طلب: ابقَ معي 14 يوماً</h2><p>لا تسمح Google بنشر التطبيق للجميع إلا بعد أن يبقى معه 12 مجرّباً أسبوعين متواصلين. فلا تحذفه ولا تخرج من التجربة، واستعمله كل يوم ولو قليلاً.</p></section>
+  <section class="ask"><h2>لو توقفت عند خطوة</h2>
+    <details><summary>المجموعة تقول إنه ليس لديّ إذن</summary><p>سجّل الدخول بحساب Google أولاً، وبعدها يظهر زر الانضمام. وإن لم يظهر، أرسل رسالة فارغة من الحساب نفسه إلى <a href="mailto:foldroom-testers+subscribe@googlegroups.com" dir="ltr"><span class="keep">foldroom-testers</span><wbr>+subscribe<wbr>@googlegroups.com</a> وأكّد من الرد الذي يصلك.</p></details>
+    <details><summary>المتجر يقول إن التطبيق غير متاح</summary><p>انتظر بضع دقائق بعد الخطوة 2 ثم حاول. وتأكد أن الحساب المفتوح في متجر Play هو نفسه الذي انضممت به.</p></details>
+    <details><summary>لماذا يطلب «إمكانية الوصول»؟</summary><p>لأن أندرويد لا يسمح بالرسم حول الكاميرا إلا بها. لا يقرأ التطبيق نصوص شاشتك ولا كلمات المرور، وليس لديه إذن إنترنت، فلا يستطيع إرسال أي شيء.</p></details>
+    <details><summary>هل أدفع شيئاً؟</summary><p>لا. النوتش مجاني. اشتراك Plus اختياري، والدفع فيه حقيقي حتى أثناء التجربة، فلا داعي له الآن.</p></details>
+    <details><summary>هل يعمل على هاتفي؟</summary><p>يحتاج أندرويد 11 أو أحدث. وهو مضبوط لهواتف Samsung Galaxy، ويهمّني أن أعرف كيف يظهر على غيرها.</p></details>
+    <details><summary>لاحظت شيئاً غريباً</summary><p>في التطبيق: الخصوصية واللغة، ثم «هناك شيء غير طبيعي؟». انسخ التقرير وأرسله مع صورة إلى <a href="mailto:yassin.designtech4@gmail.com" dir="ltr">yassin.designtech4@gmail.com</a>.</p></details>
+  </section>
+  <footer><span dir="ltr">Yassin Studio</span><a href="index.html#ar">الدعم</a><a href="privacy.html#ar">الخصوصية</a></footer>
+</main>
+
+<main data-l="en" lang="en" dir="ltr" hidden>
+  <p class="first">Open this page <b>on your Android phone</b>, and use <b>the same Google account</b> as in your Play Store for all three steps.</p>
+  <ol>
+    <li><div class="head"><span class="n">1</span><h2>Join the testers’ group</h2></div><p>Sign in and press <b>Join group</b>. It is called FoldRoom Testers, one group for all my apps.</p><a class="go" target="_blank" rel="noopener" href="https://groups.google.com/g/foldroom-testers">Open the group</a></li>
+    <li><div class="head"><span class="n">2</span><h2>Turn testing on</h2></div><p>Press <b>Become a tester</b>, then come back here.</p><a class="go" target="_blank" rel="noopener" href="https://play.google.com/apps/testing/com.yassinstudio.notch">Open the test page</a></li>
+    <li><div class="head"><span class="n">3</span><h2>Get the app</h2></div><p>Install it from the Play Store and open it. The guide inside sets it up with you, step by step.</p><a class="go" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.yassinstudio.notch">Open the Play Store</a></li>
+  </ol>
+  <section class="ask"><h2>The one big favour: stay for 14 days</h2><p>Google lets the app go public only after 12 testers have stayed with it for two weeks in a row. Please don’t uninstall it or leave the test, and use it a little every day.</p></section>
+  <section class="ask"><h2>If a step stops you</h2>
+    <details><summary>The group says I don’t have permission</summary><p>Sign in with your Google account first, then the join button appears. If it does not, send an empty email from that account to <a href="mailto:foldroom-testers+subscribe@googlegroups.com"><span class="keep">foldroom-testers</span><wbr>+subscribe<wbr>@googlegroups.com</a> and confirm from the reply you get.</p></details>
+    <details><summary>The Play Store says the app is not available</summary><p>Wait a few minutes after step 2 and try again. Check that the account in your Play Store is the one you joined with.</p></details>
+    <details><summary>Why does it ask for accessibility?</summary><p>Android lets nothing else draw around the camera. The app does not read the text on your screen or your passwords, and it has no internet permission, so it cannot send anything.</p></details>
+    <details><summary>Do I pay anything?</summary><p>No. The notch is free. Plus is an optional subscription and its payment is real even during the test, so there is no need for it now.</p></details>
+    <details><summary>Does it work on my phone?</summary><p>It needs Android 11 or later. It is tuned for Samsung Galaxy, and I would love to know how it looks on others.</p></details>
+    <details><summary>Something looks odd</summary><p>In the app: Privacy and language, then “Something not right?”. Copy the report and send it with a picture to <a href="mailto:yassin.designtech4@gmail.com">yassin.designtech4@gmail.com</a>.</p></details>
+  </section>
+  <footer><span>Yassin Studio</span><a href="index.html">Support</a><a href="privacy.html">Privacy</a></footer>
+</main>
+
+<div class="notch" id="notch" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<script>
+(() => {
+  const all = s => [...document.querySelectorAll(s)], art = document.getElementById("art"), swap = document.getElementById("swap"), notch = document.getElementById("notch");
+  const read = k => { try { return localStorage.getItem(k) } catch { return null } }, keep = (k, v) => { try { localStorage.setItem(k, v) } catch {} };
+  const asked = new URLSearchParams(location.search).get("lang");
+  let lang = asked === "en" || asked === "ar" ? asked : read("join-lang") || ((navigator.language || "ar").startsWith("ar") ? "ar" : "en");
+  let step = Math.min(3, Number(read("join-step")) || 0);
+  const draw = () => {
+    const ar = lang === "ar";
+    document.documentElement.lang = lang; document.documentElement.dir = ar ? "rtl" : "ltr";
+    document.title = ar ? "جرّب Liquid Notch" : "Try Liquid Notch";
+    all("[data-l]").forEach(e => e.hidden = e.dataset.l !== lang);
+    art.src = "join-" + lang + ".jpg"; swap.textContent = ar ? "English" : "العربية"; swap.lang = ar ? "en" : "ar";
+    all("ol").forEach(o => [...o.children].forEach((li, i) => { li.className = i < step ? "done" : i === step ? "now" : ""; li.querySelector(".n").textContent = i < step ? "✓" : i + 1; }));
+    [...notch.children].forEach((d, i) => d.className = i < step ? "done" : i === step ? "now" : "");
+  };
+  swap.onclick = () => { lang = lang === "ar" ? "en" : "ar"; keep("join-lang", lang); draw(); };
+  // a step counts once its page was opened; it can always be opened again
+  all("ol").forEach(o => [...o.children].forEach((li, i) => li.querySelector(".go").addEventListener("click", () => { step = Math.max(step, i + 1); keep("join-step", step); setTimeout(draw, 400); })));
+  if ("IntersectionObserver" in window) new IntersectionObserver(e => notch.classList.toggle("in", !e[0].isIntersecting), { threshold: .12 }).observe(art);
+  draw();
+})();
+</script>
+</body>
+</html>
